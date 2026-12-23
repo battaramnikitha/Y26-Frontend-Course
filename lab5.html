@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Course Enrollment System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f3e8ff;
+        }
+
+        h1 {
+            color: #6b21a8;
+            text-align: center;
+        }
+
+        .container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 800px;
+            margin: auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h3 {
+            color: #7e22ce;
+        }
+
+        select {
+            padding: 10px;
+            border: 2px solid #c084fc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 10px 18px;
+            background-color: #9333ea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #6b21a8;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #faf5ff;
+            border-left: 5px solid #9333ea;
+            border-radius: 8px;
+        }
+
+        .student {
+            background-color: #f3e8ff;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            color: #581c87;
+        }
+
+        .result {
+            color: #15803d;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Online Course Enrollment System</h1>
+
+    <h3>Select Department</h3>
+
+    <select id="department">
+        <option value="CSE">CSE</option>
+        <option value="IT">IT</option>
+    </select>
+
+    <button onclick="displayData()">Show Details</button>
+
+    <div id="output"></div>
+
+</div>
+
+<script>
+
+// (a) Array of Objects Creation
+
+const enrollments = [
+    {
+        studentName: "Aadhya",
+        rollNumber: "101",
+        courseName: "JavaScript",
+        department: "CSE",
+        status: "Enrolled"
+    },
+    {
+        studentName: "Rohan",
+        rollNumber: "102",
+        courseName: "React JS",
+        department: "CSE",
+        status: "Enrolled"
+    },
+    {
+        studentName: "Meera",
+        rollNumber: "103",
+        courseName: "JavaScript",
+        department: "CSE",
+        status: "Pending"
+    },
+    {
+        studentName: "Kiran",
+        rollNumber: "104",
+        courseName: "Python",
+        department: "IT",
+        status: "Enrolled"
+    },
+    {
+        studentName: "Sneha",
+        rollNumber: "105",
+        courseName: "Python",
+        department: "IT",
+        status: "Enrolled"
+    }
+];
+
+// (b) Array Methods Implementation
+
+function displayData() {
+
+    const dept = document.getElementById("department").value;
+
+    // 2. filter() - Retrieve students by department
+
+    const filteredStudents = enrollments.filter(
+        student => student.department === dept
+    );
+
+    // 3. map() - Display JavaScript student names
+
+    const jsStudents = filteredStudents
+        .filter(student => student.courseName === "JavaScript")
+        .map(student => student.studentName);
+
+    // 4. reduce() - Count enrolled JavaScript students
+
+    const totalEnrolled = filteredStudents.reduce(
+        (count, student) => {
+            if (student.courseName === "JavaScript" &&
+                student.status === "Enrolled") {
+                return count + 1;
+            }
+            return count;
+        }, 0
+    );
+
+    // (c) Dynamic Output Display
+
+    let output = "";
+
+    output += "<h3>Selected Department: " + dept + "</h3>";
+
+    output += "<h3>Student Records</h3>";
+
+    filteredStudents.forEach(student => {
+        output += "<div class='student'>" +
+            student.studentName + " | " +
+            student.rollNumber + " | " +
+            student.courseName + " | " +
+            student.status +
+            "</div>";
+    });
+
+    output += "<h3>Students: " +
+        filteredStudents.map(s => s.studentName).join(", ") +
+        "</h3>";
+
+    output += "<h3>JavaScript Students: " +
+        (jsStudents.length ? jsStudents.join(", ") : "None") +
+        "</h3>";
+
+    output += "<h3 class='result'>Total Enrolled in JavaScript: " +
+        totalEnrolled + "</h3>";
+
+    output += "<h3>Total Students in Department: " +
+        filteredStudents.length + "</h3>";
+
+    document.getElementById("output").innerHTML = output;
+}
+
+// Display initial data
+
+displayData();
+
+</script>
+
+</body>
+</html>

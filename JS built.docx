@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Array of Objects</title>
+</head>
+<body>
+
+    <h2>Array of Objects - filter(), map(), reduce()</h2>
+
+    <script>
+
+        // Array of Student Objects
+        let students = [
+            { id: 1, name: "Ravi", department: "CSE", marks: 85 },
+            { id: 2, name: "Sita", department: "ECE", marks: 65 },
+            { id: 3, name: "Kiran", department: "CSE", marks: 90 },
+            { id: 4, name: "Priya", department: "IT", marks: 75 },
+            { id: 5, name: "Arun", department: "ECE", marks: 55 }
+        ];
+
+        // 1. filter() - Students scoring above 75
+        let toppers = students.filter(s => s.marks > 75);
+
+        document.write("<h3>1. Students Scoring Above 75</h3>");
+
+        toppers.forEach(s => {
+            document.write(s.name + " - " + s.marks + "<br>");
+        });
+
+        // 2. map() - Extract student names
+        let names = students.map(s => s.name);
+
+        document.write("<h3>2. Student Names</h3>");
+        document.write(names.join(", "));
+
+        // 3. reduce() - Calculate total marks
+        let total = students.reduce((sum, s) => {
+            return sum + s.marks;
+        }, 0);
+
+        document.write("<h3>3. Total Marks</h3>");
+        document.write(total);
+
+        // Calculate Average
+        let average = total / students.length;
+
+        document.write("<h3>4. Average Marks</h3>");
+        document.write(average);
+
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,121 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff4ed;
+    color: #333;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+header {
+    background: linear-gradient(135deg, #ff7043, #e64a19);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    border-radius: 15px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+.restaurant-section {
+    margin-top: 35px;
+    text-align: center;
+}
+
+.restaurant-section h2 {
+    color: #d84315;
+    margin-bottom: 20px;
+    font-size: 26px;
+}
+
+button {
+    background-color: #e64a19;
+    color: white;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #bf360c;
+    transform: scale(1.05);
+}
+
+.restaurant-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.restaurant-card {
+    background-color: white;
+    padding: 25px 20px;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+    border-left: 5px solid #ff7043;
+    transition: 0.3s;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.restaurant-card h3 {
+    color: #d84315;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.restaurant-card p {
+    margin: 10px 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.label {
+    font-weight: bold;
+    color: #555;
+}
+
+.message {
+    grid-column: 1 / -1;
+    padding: 20px;
+    color: #777;
+}
+
+.error {
+    color: red;
+    padding: 20px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 20px;
+    background-color: #333;
+    color: white;
+    border-radius: 10px;
+}
